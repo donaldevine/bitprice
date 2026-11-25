@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Bitprice
+Name[da]=Bitprice
+Name[ar]=Bitprice
+Comment=Live Bitcoin (BTC) and Bitcoin Blake2b (XBT) prices in your local currency
+Comment[da]=Live Bitcoin (BTC)- og Bitcoin Blake2b (XBT)-priser i din lokale valuta
+Comment[ar]=أسعار بيتكوين (BTC) وبيتكوين Blake2b (XBT) المباشرة بعملتك المحلية
+Exec=bitprice
+Icon=bitprice
+Terminal=false
+Categories=Finance;Utility;
+Keywords=bitcoin;btc;xbt;blake2b;crypto;price;currency;satoshi;
+StartupWMClass=bitprice
