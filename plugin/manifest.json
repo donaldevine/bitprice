@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "donaldevine.bitprice",
+  "name": "Bitprice",
+  "version": "1.0.0",
+  "author": "donaldevine",
+  "description": "BTC and XBT prices in the bar, fetched every minute from Coinbase and xbt.live",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": { "displayName": "Bitprice", "description": "BTC and XBT prices", "category": "Tools", "allowMultiple": false, "defaultSection": "center" }
+}

@@ -1,0 +1,5 @@
+{
+  "live": "Updates every minute. Click to refresh, right-click to pause.",
+  "paused": "Paused. Right-click to resume.",
+  "stale": "Couldn't update. Click to try again."
+}

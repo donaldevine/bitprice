@@ -1,0 +1,15 @@
+// Run with: node tests/model.test.js
+const assert = require("assert")
+const src = require("fs").readFileSync(__dirname + "/../Model.js", "utf8").replace(".pragma library", "")
+const M = new Function(src + "return { btcPrice, xbtUsd, usdRate, currencyCode, decimals }")()
+
+assert.strictEqual(M.btcPrice('{"data":{"amount":"97432.5"}}'), 97432.5)
+assert.strictEqual(M.xbtUsd('{"price":31.2}'), 31.2)
+assert.strictEqual(M.usdRate('{"data":{"rates":{"EUR":"0.9"}}}', "EUR"), 0.9)
+for (const bad of ["", "null", "<img src=x>", '{"price":"<b>"}', '{"price":-1}', '{"price":true}'])
+  assert.strictEqual(M.xbtUsd(bad), 0, bad)
+assert.strictEqual(M.currencyCode(" eur ", "USD"), "EUR")
+assert.strictEqual(M.currencyCode("<b>", "USD"), "USD")
+assert.strictEqual(M.decimals("USD", 31.2), 2)
+assert.strictEqual(M.decimals("USD", 97432), 0)
+console.log("ok")

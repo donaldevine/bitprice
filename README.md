@@ -11,6 +11,18 @@ Bitprice shows the live **Bitcoin (BTC)** and **Bitcoin Blake2b (XBT)** prices s
 
 Auto-refresh runs every 15 seconds while the window is active and pauses automatically while the window is inactive.
 
+## Bar widget
+
+`plugin/` is an Omarchy shell widget that shows both prices in the bar. It updates every 60 seconds; left-click refreshes and right-click pauses. It uses your regional currency unless you set another with `omarchy bar set donaldevine.bitprice currency EUR`.
+
+From the root of this repo, copy it into Omarchy and put it next to the weather:
+
+```bash
+mkdir -p ~/.config/omarchy/plugins/donaldevine.bitprice
+cp -r plugin/. ~/.config/omarchy/plugins/donaldevine.bitprice
+omarchy bar put donaldevine.bitprice --after omarchy.weather
+```
+
 ## Keyboard shortcuts
 
 | Keys | Action |

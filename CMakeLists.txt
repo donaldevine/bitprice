@@ -31,6 +31,12 @@ target_link_libraries(bitprice_tests PRIVATE bitprice_core Qt6::Test)
 add_test(NAME bitprice_tests COMMAND bitprice_tests)
 set_tests_properties(bitprice_tests PROPERTIES ENVIRONMENT QT_QPA_PLATFORM=offscreen)
 
+# The bar widget's parsing is plain JavaScript, tested wherever Node is present.
+find_program(NODE_EXECUTABLE node)
+if(NODE_EXECUTABLE)
+  add_test(NAME bar_widget_tests COMMAND ${NODE_EXECUTABLE} ${CMAKE_SOURCE_DIR}/plugin/tests/model.test.js)
+endif()
+
 # `cmake --install build --prefix ~/.local` puts the app in the launcher
 # before it is packaged; a package installs the same files under /usr.
 include(GNUInstallDirs)
